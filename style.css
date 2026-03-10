@@ -1,0 +1,208 @@
+/* 
+  Global styles 
+  -------------
+  We use a smooth font, center content, 
+  and add transitions for a modern feel.
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  color: #ffffff;
+  /* Fallback if an image fails to load */
+  background-color: #000000;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 1rem;
+  /* Smooth background transition when JS changes it */
+  transition:
+    background-image 0.8s ease,
+    background-color 0.8s ease;
+}
+
+/* Semi-transparent overlay to keep text readable on any background */
+.overlay {
+  position: fixed;
+  inset: 0;
+  /* Darker overlay so text stays readable even though the card is almost fully transparent */
+  background: rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Main app layout */
+.app {
+  width: 100%;
+  max-width: 640px;
+  position: relative;
+  z-index: 1; /* Above overlay */
+}
+
+/* Quote card styling */
+.quote-card {
+  /* Fully clear panel – only blur + border, no tint */
+  background: transparent;
+  border-radius: 1.25rem;
+  padding: 2.25rem 2rem 2rem;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+  /* Glass effect to keep text readable while still seeing the image */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f9fafb;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  /* Fade animation using opacity + transform */
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+/* State when we are animating out/in */
+.quote-card.fade-out {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.app-title {
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a5b4fc;
+  font-weight: 600;
+}
+
+/* Quote text */
+.quote-text {
+  font-size: 1.4rem;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* Add a decorative quote mark using ::before */
+.quote-text::before {
+  content: "“";
+  font-size: 2.5rem;
+  vertical-align: top;
+  margin-right: 0.1em;
+  color: #818cf8;
+}
+
+/* Author line */
+.quote-author {
+  font-size: 1rem;
+  color: #e5e7eb;
+  font-style: italic;
+}
+
+.quote-author::before {
+  content: "— ";
+}
+
+/* Button row */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+/* Base button style */
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 0.7rem 1.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease;
+  outline: none;
+}
+
+/* Primary button (New Quote) */
+.btn.primary {
+  background: linear-gradient(135deg, #4f46e5, #8b5cf6);
+  color: #f9fafb;
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+}
+
+/* Secondary / ghost buttons */
+.btn.ghost {
+  background: transparent;
+  color: #e5e7eb;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+}
+
+/* Hover / active states */
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 35px rgba(15, 23, 42, 0.45);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.55);
+}
+
+/* Focus for accessibility */
+.btn:focus-visible {
+  box-shadow:
+    0 0 0 1px #0f172a,
+    0 0 0 4px rgba(129, 140, 248, 0.85);
+}
+
+/* Responsive tweaks */
+@media (max-width: 480px) {
+  .quote-card {
+    padding: 1.75rem 1.5rem 1.5rem;
+    border-radius: 1rem;
+    gap: 1.4rem;
+  }
+
+  .app-title {
+    font-size: 1rem;
+  }
+
+  .quote-text {
+    font-size: 1.2rem;
+  }
+
+  .quote-author {
+    font-size: 0.95rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}

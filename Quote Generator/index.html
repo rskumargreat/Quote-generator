@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inspiring Quote Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Dark overlay to keep text readable on any background -->
+  <div class="overlay"></div>
+
+  <!-- Main app container -->
+  <main class="app">
+    <section class="quote-card" id="quote-card">
+      <h1 class="app-title">Inspiring Quote Generator</h1>
+
+      <!-- Quote text -->
+      <p class="quote-text" id="quote-text">
+        Loading quote...
+      </p>
+
+      <!-- Author -->
+      <p class="quote-author" id="quote-author">
+        &mdash;
+      </p>
+
+      <!-- Buttons -->
+      <div class="buttons">
+        <button class="btn primary" id="new-quote-btn">
+          New Quote
+        </button>
+        <button class="btn ghost" id="copy-quote-btn">
+          Copy Quote
+        </button>
+        <button class="btn ghost" id="tweet-quote-btn">
+          Tweet Quote
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
